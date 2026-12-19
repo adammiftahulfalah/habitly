@@ -1,58 +1,145 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🌱 Habitly
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> Habit tracker sederhana untuk membangun kebiasaan baik, satu hari dalam satu waktu.
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
+![Livewire](https://img.shields.io/badge/Livewire-3-FB70A9)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Habitly membantu kamu mencatat kebiasaan harian, memantau streak, dan melihat progres lewat heatmap bergaya GitHub. Dibuat sebagai proyek belajar sekaligus portofolio dengan ekosistem Laravel modern.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📸 Tampilan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+> Tambahkan screenshot atau GIF demo di sini setelah UI selesai.
 
-## Learning Laravel
+| Dashboard | Daftar Habit | Heatmap |
+|---|---|---|
+| ![dashboard](docs/screenshots/dashboard.png) | ![habits](docs/screenshots/habits.png) | ![heatmap](docs/screenshots/heatmap.png) |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## ✨ Fitur
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**MVP**
+- [x] Registrasi dan login
+- [ ] CRUD kebiasaan (nama, deskripsi, warna, frekuensi)
+- [ ] Centang harian (check-in) dengan satu klik
+- [ ] Streak saat ini dan streak terpanjang
+- [ ] Heatmap kontribusi per kebiasaan
+- [ ] Dashboard ringkas (total habit, selesai hari ini, persentase)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+**Rencana berikutnya**
+- [ ] Pengingat lewat email/notifikasi
+- [ ] Target mingguan dan kategori
+- [ ] Ringkasan mingguan dengan AI
+- [ ] Dark mode
+- [ ] Export data ke CSV
 
-## Agentic Development
+## 🛠️ Tech Stack
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Bagian | Teknologi |
+|---|---|
+| Backend | Laravel, PHP 8.3 |
+| Frontend | Livewire, Tailwind CSS, Alpine.js |
+| Database | MySQL / SQLite |
+| Testing | Pest |
+| CI | GitHub Actions |
+
+## 🚀 Instalasi
+
+### Prasyarat
+- PHP >= 8.3
+- Composer
+- Node.js >= 20 dan npm
+- MySQL atau SQLite
+
+### Langkah
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clone repository
+git clone https://github.com/adammiftahulfalah/habitly.git
+cd habitly
 
-php artisan boost:install
+# 2. Install dependency
+composer install
+npm install
+
+# 3. Salin konfigurasi environment
+cp .env.example .env
+php artisan key:generate
+
+# 4. Atur database di file .env, lalu jalankan migrasi
+php artisan migrate --seed
+
+# 5. Jalankan aplikasi
+npm run dev
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka `http://localhost:8000` di browser.
 
-## Contributing
+> Jika memakai SQLite, buat file database dulu: `touch database/database.sqlite`, lalu set `DB_CONNECTION=sqlite` di `.env`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🗄️ Skema Database
 
-## Code of Conduct
+```
+users (bawaan Laravel)
+  └── habits
+        ├── id, user_id, name, description
+        ├── color, frequency (daily/weekly)
+        ├── is_archived
+        └── habit_logs
+              ├── id, habit_id
+              ├── completed_on (unique per habit_id)
+              └── note
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🧪 Testing
 
-## Security Vulnerabilities
+```bash
+php artisan test
+# atau
+./vendor/bin/pest
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 📁 Struktur Proyek
 
-## License
+```
+app/
+├── Livewire/Habits/   # Index, Form, Stats
+├── Models/            # Habit, HabitLog
+├── Policies/          # HabitPolicy
+└── Services/          # StreakCalculator
+tests/Feature/         # HabitCrud, HabitCheckIn, StreakCalculator
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 🗺️ Roadmap
+
+Progres pengerjaan dilacak lewat [Issues](../../issues) dan [Projects](../../projects) di repository ini.
+
+## 🤝 Kontribusi
+
+Kontribusi, saran, dan laporan bug sangat diterima.
+
+1. Fork repository ini
+2. Buat branch baru: `git checkout -b feat/nama-fitur`
+3. Commit perubahan: `git commit -m "feat: tambah fitur X"`
+4. Push ke branch: `git push origin feat/nama-fitur`
+5. Buka Pull Request
+
+Gunakan format commit [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).
+
+## 📄 Lisensi
+
+Dirilis di bawah lisensi [MIT](LICENSE).
+
+## 👤 Penulis
+
+**Adam Miftahul Falah**
+
+- GitHub: [@adammiftahulfalah](https://github.com/adammiftahulfalah)
+- LinkedIn: [Adam Miftahul Falah](https://www.linkedin.com/in/adam-miftahul-falah-00789a33b)
+
+---
+
+⭐ Kalau proyek ini bermanfaat, jangan lupa kasih bintang!
