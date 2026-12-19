@@ -41,7 +41,7 @@ Habitly membantu kamu mencatat kebiasaan harian, memantau streak, dan melihat pr
 |---|---|
 | Backend | Laravel, PHP 8.3 |
 | Frontend | Livewire, Tailwind CSS, Alpine.js |
-| Database | MySQL / SQLite |
+| Database | MySQL |
 | Testing | Pest |
 | CI | GitHub Actions |
 
@@ -51,7 +51,7 @@ Habitly membantu kamu mencatat kebiasaan harian, memantau streak, dan melihat pr
 - PHP >= 8.3
 - Composer
 - Node.js >= 20 dan npm
-- MySQL atau SQLite
+- MySQL 
 
 ### Langkah
 
